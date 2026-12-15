@@ -291,7 +291,7 @@ void TcpProxySocket::readFromClientSocket()
     assert(iter->second);
     auto& connectionSocket = *(iter->second);
 
-    performReadWrite(*socket, connectionSocket);
+    performReadWrite(*socket, connectionSocket, Direction_ClientToConnection);
 }
 
 void TcpProxySocket::socketErrorOccurred(QAbstractSocket::SocketError err)
@@ -334,7 +334,7 @@ void TcpProxySocket::connectionSocketConnected()
 
     if (0 < iter->first->bytesAvailable()) {
         assert(iter->second);
-        performReadWrite(*iter->first, *iter->second);
+        performReadWrite(*iter->first, *iter->second, Direction_ClientToConnection);
     }
 }
 
@@ -372,7 +372,7 @@ void TcpProxySocket::readFromConnectionSocket()
     assert (iter != m_sockets.end());
     assert(iter->first != nullptr);
     auto& clientSocket = *(iter->first);
-    performReadWrite(*socket, clientSocket);
+    performReadWrite(*socket, clientSocket, Direction_ConnectionToClient);
 }
 
 TcpProxySocket::SocketsList::iterator TcpProxySocket::findByClient(QTcpSocket* socket)
@@ -423,7 +423,7 @@ void TcpProxySocket::removeConnection(SocketsList::iterator iter)
     }
 }
 
-void TcpProxySocket::performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& writeToSocket)
+void TcpProxySocket::performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& writeToSocket, Direction direction)
 {
     if (readFromSocket.bytesAvailable() == 0) {
         return;
@@ -440,6 +440,8 @@ void TcpProxySocket::performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& wr
         dataPtr->m_data.resize(static_cast<std::size_t>(result));
     }
 
+    dataPtr->m_timestamp = ToolsDataInfo::TimestampClock::now();
+
     writeToSocket.write(
         reinterpret_cast<const char*>(&dataPtr->m_data[0]),
         static_cast<qint64>(dataPtr->m_data.size()));
@@ -454,7 +456,31 @@ void TcpProxySocket::performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& wr
     dataPtr->m_extraProperties.insert(tcpFromProp(), from);
     dataPtr->m_extraProperties.insert(tcpToProp(), to);
 
-    reportDataReceived(std::move(dataPtr));
+    if (!isRunning()) {
+        return;
+    }
+
+    static const std::string InputPrefixMap[] = {
+        /* Direction_ClientToConnection */ "(local_socket)",
+        /* Direction_ConnectionToClient */ "(remote_socket)",
+    };
+    static const std::size_t InputPrefixMapSize = std::extent_v<decltype(InputPrefixMap)>;
+    static_assert(InputPrefixMapSize == Direction_NumOfValues);
+
+    static const std::string OutputPrefixMap[] = {
+        /* Direction_ClientToConnection */ "(remote_socket)",
+        /* Direction_ConnectionToClient */ "(local_socket)",
+    };
+    static const std::size_t OutputPrefixMapSize = std::extent_v<decltype(OutputPrefixMap)>;
+    static_assert(OutputPrefixMapSize == Direction_NumOfValues);
+
+    auto idx = static_cast<unsigned>(direction);
+    assert(idx < InputPrefixMapSize);
+    assert(idx < OutputPrefixMapSize);
+
+    debugLogInputData(InputPrefixMap[idx], *dataPtr);
+    debugLogOutputData(OutputPrefixMap[idx], *dataPtr);
+    emit sigDataReceivedReport(std::move(dataPtr));
 }
 
 } // namespace plugin

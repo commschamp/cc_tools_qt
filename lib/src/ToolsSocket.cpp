@@ -115,16 +115,7 @@ void ToolsSocket::sendData(ToolsDataInfoPtr dataPtr)
         dataPtr->m_timestamp = ToolsDataInfo::TimestampClock::now();
     }
 
-    if (1U < m_state->m_debugLevel) {
-        auto sinceEpoch = dataPtr->m_timestamp.time_since_epoch();
-        auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(sinceEpoch).count();
-        std::cout << '[' << milliseconds << "] " << debugPrefix() << " --> " << dataPtr->m_data.size() << " bytes";
-        if (2U < m_state->m_debugLevel) {
-            std::cout << " | " << dataToStr(dataPtr->m_data);
-        }
-        std::cout << std::endl;
-    }
-
+    debugLogOutputData(debugPrefix(), *dataPtr);
     sendDataImpl(std::move(dataPtr));
 }
 
@@ -183,6 +174,32 @@ unsigned ToolsSocket::getDebugOutputLevel() const
     return m_state->m_debugLevel;
 }
 
+void ToolsSocket::debugLogInputData(const std::string& prefix, const ToolsDataInfo& data) const
+{
+    if (1U <= m_state->m_debugLevel) {
+        auto sinceEpoch = data.m_timestamp.time_since_epoch();
+        auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(sinceEpoch).count();
+        std::cout << '[' << milliseconds << "] " << prefix << " <-- " << data.m_data.size() << " bytes";
+        if (2U <= m_state->m_debugLevel) {
+            std::cout << " | " << dataToStr(data.m_data);
+        }
+        std::cout << std::endl;
+    }
+}
+
+void ToolsSocket::debugLogOutputData(const std::string& prefix, const ToolsDataInfo& data) const
+{
+    if (1U < m_state->m_debugLevel) {
+        auto sinceEpoch = data.m_timestamp.time_since_epoch();
+        auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(sinceEpoch).count();
+        std::cout << '[' << milliseconds << "] " << prefix << " --> " << data.m_data.size() << " bytes";
+        if (2U < m_state->m_debugLevel) {
+            std::cout << " | " << dataToStr(data.m_data);
+        }
+        std::cout << std::endl;
+    }
+}
+
 void ToolsSocket::reportDataReceived(ToolsDataInfoPtr dataPtr)
 {
     if (!m_state->m_running) {
@@ -193,16 +210,7 @@ void ToolsSocket::reportDataReceived(ToolsDataInfoPtr dataPtr)
         dataPtr->m_timestamp = ToolsDataInfo::TimestampClock::now();
     }
 
-    if (1U <= m_state->m_debugLevel) {
-        auto sinceEpoch = dataPtr->m_timestamp.time_since_epoch();
-        auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(sinceEpoch).count();
-        std::cout << '[' << milliseconds << "] " << debugPrefix() << " <-- " << dataPtr->m_data.size() << " bytes";
-        if (2U <= m_state->m_debugLevel) {
-            std::cout << " | " << dataToStr(dataPtr->m_data);
-        }
-        std::cout << std::endl;
-    }
-
+    debugLogInputData(debugPrefix(), *dataPtr);
     emit sigDataReceivedReport(std::move(dataPtr));
 }
 

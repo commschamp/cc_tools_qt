@@ -179,6 +179,12 @@ protected:
     /// @brief Get current debug output level
     [[nodiscard]] unsigned getDebugOutputLevel() const;
 
+    /// @brief Perform debug loging of the input data
+    void debugLogInputData(const std::string& prefix, const ToolsDataInfo& data) const;
+
+    /// @brief Perform debug loging of the input data
+    void debugLogOutputData(const std::string& prefix, const ToolsDataInfo& data) const;
+
 protected slots:
     /// @brief Report new data has been received.
     /// @details This function needs to be invoked by the derived class when
