@@ -134,6 +134,18 @@ void ToolsSocket::setDebugOutputLevel(unsigned level)
     m_state->m_debugLevel = level;
 }
 
+const QString& ToolsSocket::dataOriginPropName()
+{
+    static const QString Str("socket.from");
+    return Str;
+}
+
+const QString& ToolsSocket::dataDestPropName()
+{
+    static const QString Str("socket.to");
+    return Str;
+}
+
 bool ToolsSocket::startImpl()
 {
     return true;

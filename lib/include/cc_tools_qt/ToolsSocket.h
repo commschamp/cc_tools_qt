@@ -117,6 +117,12 @@ public:
     /// @param[in] level Debug level. If @b 0, debug output is disabled
     void setDebugOutputLevel(unsigned level = 0U);
 
+    /// @brief Name of the property to indicate origin of the data
+    static const QString& dataOriginPropName();
+
+    /// @brief Name of the property to indicate destination of the data
+    static const QString& dataDestPropName();
+
 signals:
     /// @brief Signal used to report new data arrival
     /// @param[in] data New data object

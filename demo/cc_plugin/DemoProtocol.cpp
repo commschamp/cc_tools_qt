@@ -27,12 +27,22 @@ namespace demo
 namespace cc_plugin
 {
 
+DemoProtocol::DemoProtocol() :
+    Base(std::make_unique<DemoFrame>())
+{
+}
+
 DemoProtocol::~DemoProtocol() noexcept = default;
 
 const QString& DemoProtocol::nameImpl() const
 {
     static const QString& Str("Demo");
     return Str;
+}
+
+cc_tools_qt::ToolsFramePtr DemoProtocol::createNewFrameImpl()
+{
+    return std::make_unique<DemoFrame>();
 }
 
 }  // namespace cc_plugin

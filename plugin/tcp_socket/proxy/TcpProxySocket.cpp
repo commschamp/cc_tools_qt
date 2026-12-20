@@ -455,6 +455,8 @@ void TcpProxySocket::performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& wr
 
     dataPtr->m_extraProperties.insert(tcpFromProp(), from);
     dataPtr->m_extraProperties.insert(tcpToProp(), to);
+    dataPtr->m_extraProperties.insert(dataOriginPropName(), from);
+    dataPtr->m_extraProperties.insert(dataDestPropName(), to);
 
     if (!isRunning()) {
         return;

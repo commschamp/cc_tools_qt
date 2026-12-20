@@ -124,6 +124,9 @@ public:
     /// @param[in] level Debug level. If @b 0, debug output is disabled
     void setDebugOutputLevel(unsigned level = 0U);
 
+    /// @brief Create new frame object
+    ToolsFramePtr createNewFrame();
+
 signals:
     /// @brief Signal used to report new protocol message to be sent out
     /// @param[in] msg Pointer to message object
@@ -163,6 +166,9 @@ protected:
     /// @details Invoked by the applyInterPluginConfig().
     /// @param[in] props Properties map.
     virtual void applyInterPluginConfigImpl(const QVariantMap& props);
+
+    /// @brief Create new frame object
+    [[nodiscard]] virtual ToolsFramePtr createNewFrameImpl() = 0;
 
     /// @brief Get current debug output level
     [[nodiscard]] unsigned getDebugOutputLevel() const;

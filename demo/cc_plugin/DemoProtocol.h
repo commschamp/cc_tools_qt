@@ -37,11 +37,12 @@ class DemoProtocol : public cc_tools_qt::ToolsProtocol
 {
     using Base = cc_tools_qt::ToolsProtocol;
 public:
-    DemoProtocol() : Base(std::make_unique<DemoFrame>()) {};
+    DemoProtocol();
     virtual ~DemoProtocol() noexcept;
 
 protected:
     virtual const QString& nameImpl() const override;
+    virtual cc_tools_qt::ToolsFramePtr createNewFrameImpl() override;
 };
 
 }  // namespace cc_plugin

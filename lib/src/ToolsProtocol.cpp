@@ -19,14 +19,18 @@
 
 #include "cc_tools_qt/ToolsProtocol.h"
 
+#include "cc_tools_qt/property/message.h"
+#include "cc_tools_qt/ToolsSocket.h"
+
+#include <QtCore/QByteArray>
 #include <QtCore/QJsonObject>
 #include <QtCore/QJsonDocument>
-#include <QtCore/QByteArray>
+#include <QtCore/QString>
 
-#include "cc_tools_qt/property/message.h"
-
+#include <cassert>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <sstream>
 #include <string>
 
@@ -35,6 +39,8 @@ namespace cc_tools_qt
 
 namespace
 {
+
+using FramesMap = std::map<QString, ToolsFramePtr>;
 
 struct MetaTypesRegistrator
 {
@@ -67,11 +73,33 @@ std::string dataToStr(const ToolsDataInfo::DataSeq& data)
     return stream.str();
 }
 
+ToolsFrame& getAppropriateFromeFor(const ToolsDataInfo& dataInfo, ToolsProtocol& protocol, FramesMap& frames)
+{
+    auto from = dataInfo.m_extraProperties.value(ToolsSocket::dataOriginPropName()).toString();
+    auto to = dataInfo.m_extraProperties.value(ToolsSocket::dataDestPropName()).toString();
+
+    QString id;
+    if ((!from.isEmpty()) || (!to.isEmpty())) {
+        id = from + '|' + to;
+    }
+
+    auto iter = frames.find(id);
+    if (iter != frames.end()) {
+        assert(iter->second);
+        return *(iter->second);
+    }
+
+    iter = frames.insert(frames.end(), std::make_pair(std::move(id), protocol.createNewFrame()));
+    assert(iter != frames.end());
+    assert(iter->second);
+    return *(iter->second);
+}
+
 } // namespace
 
 struct ToolsProtocol::InnerState
 {
-    ToolsFramePtr m_frame;
+    FramesMap m_frames;
     unsigned m_debugLevel = 0U;
 };
 
@@ -103,8 +131,8 @@ ToolsMessagesList ToolsProtocol::read(
         std::cout << std::endl;
     }
 
-    assert(m_state->m_frame);
-    auto messages = m_state->m_frame->readData(dataInfo, final);
+    auto& frame = getAppropriateFromeFor(dataInfo, *this, m_state->m_frames);
+    auto messages = frame.readData(dataInfo, final);
     for (auto& m : messages) {
         setNameToMessageProperties(*m);
     }
@@ -150,8 +178,10 @@ ToolsDataInfoPtr ToolsProtocol::write(ToolsMessage& msg)
     auto dataInfo = makeDataInfo();
     assert(dataInfo);
 
+    auto& frame = getAppropriateFromeFor(*dataInfo, *this, m_state->m_frames);
+
     dataInfo->m_timestamp = ToolsDataInfo::TimestampClock::now();
-    dataInfo->m_data = msg.encodeFramed(*m_state->m_frame);
+    dataInfo->m_data = msg.encodeFramed(frame);
     dataInfo->m_extraProperties = getExtraInfoFromMessageProperties(msg);
     if (1U <= m_state->m_debugLevel) {
         std::cout << '[' << milliseconds << "] " << debugPrefix() << " --> " << dataInfo->m_data.size() << " bytes";
@@ -166,8 +196,12 @@ ToolsDataInfoPtr ToolsProtocol::write(ToolsMessage& msg)
 
 ToolsMessagesList ToolsProtocol::createAllMessages()
 {
-    assert(m_state->m_frame);
-    auto allMsgs = m_state->m_frame->createAllMessages();
+    auto defaultFrameIter = m_state->m_frames.find(QString());
+    assert(defaultFrameIter != m_state->m_frames.end());
+    assert(defaultFrameIter->second);
+    auto& frame = *(defaultFrameIter->second);
+
+    auto allMsgs = frame.createAllMessages();
     QString prevId;
     unsigned prevIdx = 0U;
     for (auto& msgPtr : allMsgs) {
@@ -190,8 +224,12 @@ ToolsMessagesList ToolsProtocol::createAllMessages()
 
 ToolsMessagePtr ToolsProtocol::createMessage(const QString& idAsString, unsigned idx)
 {
-    assert(m_state->m_frame);
-    auto msgPtr = m_state->m_frame->createMessage(idAsString, idx);
+    auto defaultFrameIter = m_state->m_frames.find(QString());
+    assert(defaultFrameIter != m_state->m_frames.end());
+    assert(defaultFrameIter->second);
+    auto& frame = *(defaultFrameIter->second);
+
+    auto msgPtr = frame.createMessage(idAsString, idx);
     if (msgPtr) {
         property::message::ToolsMsgIdx().setTo(idx, *msgPtr);
     }
@@ -200,10 +238,14 @@ ToolsMessagePtr ToolsProtocol::createMessage(const QString& idAsString, unsigned
 
 ToolsProtocol::UpdateStatus ToolsProtocol::updateMessage(ToolsMessage& msg)
 {
+    auto defaultFrameIter = m_state->m_frames.find(QString());
+    assert(defaultFrameIter != m_state->m_frames.end());
+    assert(defaultFrameIter->second);
+    auto& frame = *(defaultFrameIter->second);
+
     if (!msg.idAsString().isEmpty()) {
         bool refreshed = msg.refreshMsg();
-        assert(m_state->m_frame);
-        m_state->m_frame->updateMessage(msg);
+        frame.updateMessage(msg);
         if (refreshed) {
             return UpdateStatus::Changed;
         }
@@ -221,8 +263,7 @@ ToolsProtocol::UpdateStatus ToolsProtocol::updateMessage(ToolsMessage& msg)
         return UpdateStatus::NoChange;
     }
 
-    assert(m_state->m_frame);
-    auto infoMsg = m_state->m_frame->createExtraInfoMessage();
+    auto infoMsg = frame.createExtraInfoMessage();
     if (!infoMsg) {
         [[maybe_unused]] static constexpr bool Info_must_be_created = false;
         assert(Info_must_be_created);
@@ -265,8 +306,12 @@ ToolsMessagePtr ToolsProtocol::cloneMessage(const ToolsMessage& msg)
             clonedMsg = createInvalidMessage(data);
         }
         else {
-            assert(m_state->m_frame);
-            clonedMsg = m_state->m_frame->createInvalidMessage();
+            auto defaultFrameIter = m_state->m_frames.find(QString());
+            assert(defaultFrameIter != m_state->m_frames.end());
+            assert(defaultFrameIter->second);
+            auto& frame = *(defaultFrameIter->second);
+
+            clonedMsg = frame.createInvalidMessage();
             setNameToMessageProperties(*clonedMsg);
         }
 
@@ -296,8 +341,12 @@ ToolsMessagePtr ToolsProtocol::cloneMessage(const ToolsMessage& msg)
 
 ToolsMessagePtr ToolsProtocol::createInvalidMessage(const MsgDataSeq& data)
 {
-    assert(m_state->m_frame);
-    auto rawDataMsg = m_state->m_frame->createRawDataMessage();
+    auto defaultFrameIter = m_state->m_frames.find(QString());
+    assert(defaultFrameIter != m_state->m_frames.end());
+    assert(defaultFrameIter->second);
+    auto& frame = *(defaultFrameIter->second);
+
+    auto rawDataMsg = frame.createRawDataMessage();
     if (!rawDataMsg) {
         return ToolsMessagePtr();
     }
@@ -306,7 +355,7 @@ ToolsMessagePtr ToolsProtocol::createInvalidMessage(const MsgDataSeq& data)
         return ToolsMessagePtr();
     }
 
-    auto invalidMsg = m_state->m_frame->createInvalidMessage();
+    auto invalidMsg = frame.createInvalidMessage();
     if (!invalidMsg) {
         return invalidMsg;
     }
@@ -341,10 +390,15 @@ void ToolsProtocol::setDebugOutputLevel(unsigned level)
     m_state->m_debugLevel = level;
 }
 
+ToolsFramePtr ToolsProtocol::createNewFrame()
+{
+    return createNewFrameImpl();
+}
+
 ToolsProtocol::ToolsProtocol(ToolsFramePtr frame) :
     m_state(std::make_unique<InnerState>())
 {
-    m_state->m_frame = std::move(frame);
+    m_state->m_frames[QString()] = std::move(frame);
     registerMetaTypesIfNeeded();
 }
 

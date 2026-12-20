@@ -222,11 +222,13 @@ void TcpServerSocket::readFromSocket()
     QString from =
         socket->peerAddress().toString() + ':' +
                     QString("%1").arg(socket->peerPort());
-    dataPtr->m_extraProperties.insert(tcpFromProp(), from);
 
     QString to =
         m_server.serverAddress().toString() + ':' +
                     QString("%1").arg(m_server.serverPort());
+
+    dataPtr->m_extraProperties.insert(tcpFromProp(), from);
+    dataPtr->m_extraProperties.insert(dataOriginPropName(), from);
     dataPtr->m_extraProperties.insert(tcpToProp(), to);
 
     reportDataReceived(std::move(dataPtr));
