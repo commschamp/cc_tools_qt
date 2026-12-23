@@ -192,7 +192,7 @@ public:
 template <
     typename TMsgBase,
     typename TMessages,
-    typename TMsgAllocOptions = comms::option::EmptyOption>
+    typename TMsgAllocOptions = comms::option::app::EmptyOption>
 using StackBase =
     comms::frame::SyncPrefixLayer<
         SyncField,
@@ -247,7 +247,7 @@ using StackBase =
 template <
     typename TMsgBase,
     typename TMessages = demo::AllMessages<TMsgBase, demo::DefaultOptions>,
-    typename TMsgAllocOptions = comms::option::EmptyOption>
+    typename TMsgAllocOptions = comms::option::app::EmptyOption>
 class Frame : public StackBase<TMsgBase, TMessages, TMsgAllocOptions>
 {
     using Base = StackBase<TMsgBase, TMessages, TMsgAllocOptions>;

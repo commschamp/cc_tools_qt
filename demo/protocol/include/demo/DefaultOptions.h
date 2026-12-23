@@ -37,228 +37,228 @@ struct DefaultOptions
         struct BitfieldsFields
         {
             /// @brief Extra options for @ref demo::message::BitfieldsFields::field1_bitmask
-            using field1_bitmask = comms::option::EmptyOption;
+            using field1_bitmask = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BitfieldsFields::field1_enum
-            using field1_enum = comms::option::EmptyOption;
+            using field1_enum = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BitfieldsFields::field1_int1
-            using field1_int1 = comms::option::EmptyOption;
+            using field1_int1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BitfieldsFields::field1_int2
-            using field1_int2 = comms::option::EmptyOption;
+            using field1_int2 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::BitmaskValuesFields struct
         struct BitmaskValuesFields
         {
             /// @brief Extra options for @ref demo::message::BitmaskValuesFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BitmaskValuesFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::EnumValuesFields struct
         struct EnumValuesFields
         {
             /// @brief Extra options for @ref demo::message::EnumValuesFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::EnumValuesFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::EnumValuesFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::EnumValuesFields::field4
-            using field4 = comms::option::EmptyOption;
+            using field4 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::FloatValuesFields struct
         struct FloatValuesFields
         {
             /// @brief Extra options for @ref demo::message::FloatValuesFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::FloatValuesFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::FloatValuesFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::FloatValuesFields::field4
-            using field4 = comms::option::EmptyOption;
+            using field4 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::IntValuesFields struct
         struct IntValuesFields
         {
             /// @brief Extra options for @ref demo::message::IntValuesFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::IntValuesFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::IntValuesFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::IntValuesFields::field4
-            using field4 = comms::option::EmptyOption;
+            using field4 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::IntValuesFields::field5
-            using field5 = comms::option::EmptyOption;
+            using field5 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::IntValuesFields::field6
-            using field6 = comms::option::EmptyOption;
+            using field6 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::ListsFields struct
         struct ListsFields
         {
             /// @brief Extra options for @ref demo::message::ListsFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field3Element
-            using field3Element = comms::option::EmptyOption;
+            using field3Element = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field4Element
-            using field4Element = comms::option::EmptyOption;
+            using field4Element = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field4
-            using field4 = comms::option::EmptyOption;
+            using field4 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for fields in @ref demo::message::ListsFields::field5Members struct
             struct field5Members
             {
                 /// @brief Extra options for @ref demo::message::ListsFields::field5Members::mem1
-                using mem1 = comms::option::EmptyOption;
+                using mem1 = comms::option::app::EmptyOption;
 
                 /// @brief Extra options for @ref demo::message::ListsFields::field5Members::mem2
-                using mem2 = comms::option::EmptyOption;
+                using mem2 = comms::option::app::EmptyOption;
 
                 /// @brief Extra options for @ref demo::message::ListsFields::field5Members::mem3
-                using mem3 = comms::option::EmptyOption;
+                using mem3 = comms::option::app::EmptyOption;
             };
 
             /// @brief Extra options for @ref demo::message::ListsFields::field5Element
-            using field5Element = comms::option::EmptyOption;
+            using field5Element = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::ListsFields::field5
-            using field5 = comms::option::EmptyOption;
+            using field5 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::OptionalsFields struct
         struct OptionalsFields
         {
             /// @brief Extra options for @ref demo::message::OptionalsFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::OptionalsFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::OptionalsFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::StringsFields struct
         struct StringsFields
         {
             /// @brief Extra options for @ref demo::message::StringsFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::StringsFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::StringsFields::field3
-            using field3 = comms::option::EmptyOption;
+            using field3 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::VariantsFields struct
         struct VariantsFields
         {
             /// @brief Extra options for @ref demo::message::VariantsFields::field1_var1
-            using field1_var1 = comms::option::EmptyOption;
+            using field1_var1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field1_var2
-            using field1_var2 = comms::option::EmptyOption;
+            using field1_var2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field1_var3
-            using field1_var3 = comms::option::EmptyOption;
+            using field1_var3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field2_var1
-            using field2_var1 = comms::option::EmptyOption;
+            using field2_var1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field2_var2
-            using field2_var2 = comms::option::EmptyOption;
+            using field2_var2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field2_var3
-            using field2_var3 = comms::option::EmptyOption;
+            using field2_var3 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::VariantsFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for fields in @ref demo::message::BundlesFields struct
         struct BundlesFields
         {
             /// @brief Extra options for @ref demo::message::BundlesFields::field1_mem1
-            using field1_mem1 = comms::option::EmptyOption;
+            using field1_mem1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BundlesFields::field1_mem2
-            using field1_mem2 = comms::option::EmptyOption;
+            using field1_mem2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BundlesFields::field1
-            using field1 = comms::option::EmptyOption;
+            using field1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BundlesFields::field2_mem1
-            using field2_mem1 = comms::option::EmptyOption;
+            using field2_mem1 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BundlesFields::field2_mem2
-            using field2_mem2 = comms::option::EmptyOption;
+            using field2_mem2 = comms::option::app::EmptyOption;
 
             /// @brief Extra options for @ref demo::message::BundlesFields::field2
-            using field2 = comms::option::EmptyOption;
+            using field2 = comms::option::app::EmptyOption;
         };
 
         /// @brief Extra options for @ref demo::message::Bitfields message
-        using Bitfields = comms::option::EmptyOption;
+        using Bitfields = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::BitmaskValues message
-        using BitmaskValues = comms::option::EmptyOption;
+        using BitmaskValues = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::EnumValues message
-        using EnumValues = comms::option::EmptyOption;
+        using EnumValues = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::FloatValues message
-        using FloatValues = comms::option::EmptyOption;
+        using FloatValues = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::IntValues message
-        using IntValues = comms::option::EmptyOption;
+        using IntValues = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::Lists message
-        using Lists = comms::option::EmptyOption;
+        using Lists = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::Optionals message
-        using Optionals = comms::option::EmptyOption;
+        using Optionals = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::Strings message
-        using Strings = comms::option::EmptyOption;
+        using Strings = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::Variants message
-        using Variants = comms::option::EmptyOption;
+        using Variants = comms::option::app::EmptyOption;
 
         /// @brief Extra options for @ref demo::message::Bundles message
-        using Bundles = comms::option::EmptyOption;
+        using Bundles = comms::option::app::EmptyOption;
     };
 };
 

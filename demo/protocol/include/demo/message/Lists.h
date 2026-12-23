@@ -48,7 +48,7 @@ struct ListsFields
             demo::FieldBase,
             std::uint8_t,
             typename TOpt::message::ListsFields::field1,
-            comms::option::SequenceSizeFieldPrefix<
+            comms::option::def::SequenceSizeFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint16_t
@@ -71,7 +71,7 @@ struct ListsFields
             std::uint8_t,
             typename TOpt::message::ListsFields::field2,
             comms::option::def::HasName,
-            comms::option::SequenceSerLengthFieldPrefix<
+            comms::option::def::SequenceSerLengthFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint8_t
@@ -113,7 +113,7 @@ struct ListsFields
             demo::FieldBase,
             field3Element,
             typename TOpt::message::ListsFields::field3,
-            comms::option::SequenceFixedSize<3>,
+            comms::option::def::SequenceFixedSize<3>,
             comms::option::def::HasName
         >
     {
@@ -153,7 +153,7 @@ struct ListsFields
             field4Element,
             typename TOpt::message::ListsFields::field4,
             comms::option::def::HasName,
-            comms::option::SequenceSerLengthFieldPrefix<
+            comms::option::def::SequenceSerLengthFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint16_t
@@ -220,11 +220,11 @@ struct ListsFields
                 demo::FieldBase,
                 typename TOpt::message::ListsFields::field5Members::mem3,
                 comms::option::def::HasName,
-                comms::option::SequenceSizeFieldPrefix<
+                comms::option::def::SequenceSizeFieldPrefix<
                     comms::field::IntValue<
                         demo::FieldBase,
                         std::uint32_t,
-                        comms::option::VarLength<1, 4>
+                        comms::option::def::VarLength<1, 4>
                     >
                 >
             >
@@ -275,18 +275,18 @@ struct ListsFields
             field5Element,
             typename TOpt::message::ListsFields::field5,
             comms::option::def::HasName,
-            comms::option::SequenceSerLengthFieldPrefix<
+            comms::option::def::SequenceSerLengthFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint32_t,
-                    comms::option::VarLength<1, 4>
+                    comms::option::def::VarLength<1, 4>
                 >
             >,
-            comms::option::SequenceElemSerLengthFieldPrefix<
+            comms::option::def::SequenceElemSerLengthFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint8_t,
-                    comms::option::VarLength<1, 4>
+                    comms::option::def::VarLength<1, 4>
                 >
             >
         >
@@ -321,10 +321,10 @@ class Lists : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Lists,
-        comms::option::StaticNumIdImpl<MsgId_Lists>,
-        comms::option::FieldsImpl<typename ListsFields<TOpt>::All>,
-        comms::option::MsgType<Lists<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Lists>,
+        comms::option::def::FieldsImpl<typename ListsFields<TOpt>::All>,
+        comms::option::def::MsgType<Lists<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -333,10 +333,10 @@ class Lists : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Lists,
-            comms::option::StaticNumIdImpl<MsgId_Lists>,
-            comms::option::FieldsImpl<typename ListsFields<TOpt>::All>,
-            comms::option::MsgType<Lists<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Lists>,
+            comms::option::def::FieldsImpl<typename ListsFields<TOpt>::All>,
+            comms::option::def::MsgType<Lists<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

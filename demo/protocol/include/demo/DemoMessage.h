@@ -41,8 +41,8 @@ class VersionField : public
     comms::field::IntValue<
         comms::Field<ProtocolEndian>,
         std::uint8_t,
-        comms::option::DefaultNumValue<1>,
-        comms::option::ValidNumValueRange<0, 1>,
+        comms::option::def::DefaultNumValue<1>,
+        comms::option::def::ValidNumValueRange<0, 1>,
         comms::option::def::HasName
     >
 {
@@ -67,8 +67,8 @@ using ExtraTransportFields =
 /// @brief Interface class of all the Demo binary protocol messages.
 /// @details Defined as alias to @b comms::Message
 ///     class while providing the following default options:
-///     @li @b comms::option::MsgIdType<MsgId> > - use @ref MsgId as the type of message ID.
-///     @li @b comms::option::BigEndian - use big endian for serialisation.
+///     @li @b comms::option::def::MsgIdType<MsgId> > - use @ref MsgId as the type of message ID.
+///     @li @b comms::option::def::BigEndian - use big endian for serialisation.
 ///
 ///     All other options provided with TOptions template parameter will also be passed
 ///     to @b comms::Message to define the interface.
@@ -78,18 +78,18 @@ template <typename... TOptions>
 struct DemoMessage : public
     comms::Message<
         ProtocolEndian,
-        comms::option::MsgIdType<MsgId>,
-        comms::option::ExtraTransportFields<ExtraTransportFields>,
-        comms::option::VersionInExtraTransportFields<0>,
+        comms::option::def::MsgIdType<MsgId>,
+        comms::option::def::ExtraTransportFields<ExtraTransportFields>,
+        comms::option::def::VersionInExtraTransportFields<0>,
         TOptions...
     >
 {
     using Base =
         comms::Message<
             ProtocolEndian,
-            comms::option::MsgIdType<MsgId>,
-            comms::option::ExtraTransportFields<ExtraTransportFields>,
-            comms::option::VersionInExtraTransportFields<0>,
+            comms::option::def::MsgIdType<MsgId>,
+            comms::option::def::ExtraTransportFields<ExtraTransportFields>,
+            comms::option::def::VersionInExtraTransportFields<0>,
             TOptions...
         >;
 public:

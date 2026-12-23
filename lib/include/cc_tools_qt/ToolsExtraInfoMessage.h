@@ -73,9 +73,9 @@ template <typename TMsgBase, typename...>
 class ToolsExtraInfoMessageImpl : public
     comms::MessageBase<
         TMsgBase,
-        comms::option::NoIdImpl,
-        comms::option::FieldsImpl<std::tuple<ToolsExtraInfoMessageData<typename TMsgBase::Field>>>,
-        comms::option::MsgType<ToolsExtraInfoMessageImpl<TMsgBase>>
+        comms::option::def::NoIdImpl,
+        comms::option::def::FieldsImpl<std::tuple<ToolsExtraInfoMessageData<typename TMsgBase::Field>>>,
+        comms::option::def::MsgType<ToolsExtraInfoMessageImpl<TMsgBase>>
     >
 {
 

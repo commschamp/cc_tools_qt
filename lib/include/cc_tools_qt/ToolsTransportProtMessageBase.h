@@ -30,9 +30,9 @@ template <typename TProtMsgBase, typename TFields, typename TActualMsg, typename
 class ToolsTransportProtMessageBase : public
     comms::MessageBase<
         TProtMsgBase,
-        comms::option::NoIdImpl,
-        comms::option::FieldsImpl<TFields>,
-        comms::option::MsgType<TActualMsg>,
+        comms::option::def::NoIdImpl,
+        comms::option::def::FieldsImpl<TFields>,
+        comms::option::def::MsgType<TActualMsg>,
         TOptions...
     >
 {

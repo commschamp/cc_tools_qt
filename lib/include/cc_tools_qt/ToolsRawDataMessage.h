@@ -54,9 +54,9 @@ template <typename TMsgBase, typename...>
 class ToolsRawDataMessageImpl : public
     comms::MessageBase<
         TMsgBase,
-        comms::option::NoIdImpl,
-        comms::option::FieldsImpl<std::tuple<ToolsRawDataMessageField<typename TMsgBase::Field>>>,
-        comms::option::MsgType<ToolsRawDataMessageImpl<TMsgBase>>
+        comms::option::def::NoIdImpl,
+        comms::option::def::FieldsImpl<std::tuple<ToolsRawDataMessageField<typename TMsgBase::Field>>>,
+        comms::option::def::MsgType<ToolsRawDataMessageImpl<TMsgBase>>
     >
 {
 };
