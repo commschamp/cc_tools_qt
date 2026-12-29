@@ -36,8 +36,8 @@ template <typename... TOptions>
 class Message : public
     comms::Message<
         TOptions...,
-        comms::option::BigEndian,
-        comms::option::MsgIdType<unsigned>
+        comms::option::def::BigEndian,
+        comms::option::def::MsgIdType<unsigned>
     >
 {
 public:

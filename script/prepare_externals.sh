@@ -52,14 +52,14 @@ fi
 
 function build_comms() {
     if [ -e ${COMMS_SRC_DIR}/.git ]; then
-        echo "Updating COMMS library..."
+        echo "Updating COMMS library to tag ${COMMS_TAG} ..."
         cd ${COMMS_SRC_DIR}
         git fetch --all
         git checkout .
         git checkout ${COMMS_TAG}
         git pull --all
     else
-        echo "Cloning COMMS library..."
+        echo "Cloning ${COMMS_TAG} tag of the COMMS library..."
         mkdir -p ${EXTERNALS_DIR}
         git clone -b ${COMMS_TAG} ${COMMS_REPO} ${COMMS_SRC_DIR}
     fi

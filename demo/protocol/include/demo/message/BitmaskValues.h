@@ -52,12 +52,20 @@ struct BitmaskValuesFields
             comms::option::def::HasName
         >
     {
+        using Base = 
+            comms::field::BitmaskValue<
+                demo::FieldBase,
+                typename TOpt::message::BitmaskValuesFields::field1,
+                comms::option::def::FixedLength<1>,
+                comms::option::def::BitmaskReservedBits<0xe0, 0>,
+                comms::option::def::HasName
+            >;                
     public:
         /// @brief Provide names generates access functions for internal bits.
-        /// @details See definition of @b COMMS_BITMASK_BITS_SEQ_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_BITMASK_BITS_SEQ macro
         ///     related to @b comms::field::BitmaskValue class from COMMS library
         ///     for details.
-        COMMS_BITMASK_BITS_SEQ_NOTEMPLATE(bit0, bit1, bit2, bit3, bit4);
+        COMMS_BITMASK_BITS_SEQ(bit0, bit1, bit2, bit3, bit4);
 
         static const char* name()
         {
@@ -97,6 +105,14 @@ struct BitmaskValuesFields
             comms::option::def::HasName
         >
     {
+        using Base = 
+            comms::field::BitmaskValue<
+                demo::FieldBase,
+                typename TOpt::message::BitmaskValuesFields::field2,
+                comms::option::def::FixedLength<2>,
+                comms::option::def::BitmaskReservedBits<0xfcf6, 0>,
+                comms::option::def::HasName
+            >;
     public:
         /// @brief Provide names for internal bits.
         /// @details See definition of @b COMMS_BITMASK_BITS macro
@@ -105,10 +121,10 @@ struct BitmaskValuesFields
         COMMS_BITMASK_BITS(bit0, bit3=3, bit8=8, bit9=9);
 
         /// @brief Generated independent access functions for internal bits.
-        /// @details See definition of @b COMMS_BITMASK_BITS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_BITMASK_BITS_ACCESS macro
         ///     related to @b comms::field::BitmaskValue class from COMMS library
         ///     for details.
-        COMMS_BITMASK_BITS_ACCESS_NOTEMPLATE(bit0, bit3, bit8, bit9);
+        COMMS_BITMASK_BITS_ACCESS(bit0, bit3, bit8, bit9);
 
         static const char* name()
         {
@@ -160,10 +176,10 @@ class BitmaskValues : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::BitmaskValues,
-        comms::option::StaticNumIdImpl<MsgId_BitmaskValues>,
-        comms::option::FieldsImpl<typename BitmaskValuesFields<TOpt>::All>,
-        comms::option::MsgType<BitmaskValues<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_BitmaskValues>,
+        comms::option::def::FieldsImpl<typename BitmaskValuesFields<TOpt>::All>,
+        comms::option::def::MsgType<BitmaskValues<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -172,10 +188,10 @@ class BitmaskValues : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::BitmaskValues,
-            comms::option::StaticNumIdImpl<MsgId_BitmaskValues>,
-            comms::option::FieldsImpl<typename BitmaskValuesFields<TOpt>::All>,
-            comms::option::MsgType<BitmaskValues<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_BitmaskValues>,
+            comms::option::def::FieldsImpl<typename BitmaskValuesFields<TOpt>::All>,
+            comms::option::def::MsgType<BitmaskValues<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

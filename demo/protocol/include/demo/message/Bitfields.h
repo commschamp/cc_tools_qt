@@ -43,7 +43,7 @@ struct BitfieldsFields
     /// @brief Simple 4 bits bitmask value, residing as a member in @ref field1 bitfield.
     /// @details It uses 4 bits of @ref field1. The "bit 3" of the bitmask is
     ///     defined to be reserved and must be 0.
-    struct field1_bitmask : public
+    class field1_bitmask : public
         comms::field::BitmaskValue<
             demo::FieldBase,
             typename TOpt::message::BitfieldsFields::field1_bitmask,
@@ -53,11 +53,22 @@ struct BitfieldsFields
             comms::option::def::HasName
         >
     {
+        using Base = 
+            comms::field::BitmaskValue<
+                demo::FieldBase,
+                typename TOpt::message::BitfieldsFields::field1_bitmask,
+                comms::option::def::FixedLength<1>,
+                comms::option::def::FixedBitLength<4>,
+                comms::option::def::BitmaskReservedBits<0xf8, 0>,
+                comms::option::def::HasName
+            >;
+
+    public:
         /// @brief Provide names for internal bits.
-        /// @details See definition of @b COMMS_BITMASK_BITS_SEQ_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_BITMASK_BITS_SEQ macro
         ///     related to @b comms::field::BitmaskValue class from COMMS library
         ///     for details.
-        COMMS_BITMASK_BITS_SEQ_NOTEMPLATE(bit0, bit1, bit2);
+        COMMS_BITMASK_BITS_SEQ(bit0, bit1, bit2);
 
         static const char* name()
         {
@@ -233,7 +244,7 @@ struct BitfieldsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bitfield class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -269,10 +280,10 @@ class Bitfields : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Bitfields,
-        comms::option::StaticNumIdImpl<MsgId_Bitfields>,
-        comms::option::FieldsImpl<typename BitfieldsFields<TOpt>::All>,
-        comms::option::MsgType<Bitfields<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Bitfields>,
+        comms::option::def::FieldsImpl<typename BitfieldsFields<TOpt>::All>,
+        comms::option::def::MsgType<Bitfields<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -281,10 +292,10 @@ class Bitfields : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Bitfields,
-            comms::option::StaticNumIdImpl<MsgId_Bitfields>,
-            comms::option::FieldsImpl<typename BitfieldsFields<TOpt>::All>,
-            comms::option::MsgType<Bitfields<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Bitfields>,
+            comms::option::def::FieldsImpl<typename BitfieldsFields<TOpt>::All>,
+            comms::option::def::MsgType<Bitfields<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

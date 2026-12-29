@@ -46,7 +46,7 @@ struct StringsFields
             demo::FieldBase,
             typename TOpt::message::StringsFields::field1,
             comms::option::def::HasName,
-            comms::option::SequenceSizeFieldPrefix<
+            comms::option::def::SequenceSizeFieldPrefix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint8_t
@@ -67,7 +67,7 @@ struct StringsFields
             demo::FieldBase,
             typename TOpt::message::StringsFields::field2,
             comms::option::def::HasName,
-            comms::option::SequenceTerminationFieldSuffix<
+            comms::option::def::SequenceTerminationFieldSuffix<
                 comms::field::IntValue<
                     demo::FieldBase,
                     std::uint8_t,
@@ -89,7 +89,7 @@ struct StringsFields
         comms::field::String<
             demo::FieldBase,
             typename TOpt::message::StringsFields::field3,
-            comms::option::SequenceFixedSize<6>,
+            comms::option::def::SequenceFixedSize<6>,
             comms::option::def::HasName
         >
     {
@@ -120,10 +120,10 @@ class Strings : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Strings,
-        comms::option::StaticNumIdImpl<MsgId_Strings>,
-        comms::option::FieldsImpl<typename StringsFields<TOpt>::All>,
-        comms::option::MsgType<Strings<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Strings>,
+        comms::option::def::FieldsImpl<typename StringsFields<TOpt>::All>,
+        comms::option::def::MsgType<Strings<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -132,10 +132,10 @@ class Strings : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Strings,
-            comms::option::StaticNumIdImpl<MsgId_Strings>,
-            comms::option::FieldsImpl<typename StringsFields<TOpt>::All>,
-            comms::option::MsgType<Strings<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Strings>,
+            comms::option::def::FieldsImpl<typename StringsFields<TOpt>::All>,
+            comms::option::def::MsgType<Strings<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

@@ -37,7 +37,7 @@ struct DataMessageFields
         comms::field::ArrayList<
             TFieldBase,
             std::uint8_t,
-            comms::option::HasName
+            comms::option::def::HasName
         >
     {
     public:
@@ -57,19 +57,19 @@ template <typename TMsgBase, typename TOpt>
 class DataMessage : public
     comms::MessageBase<
         TMsgBase,
-        comms::option::StaticNumIdImpl<0>,
-        comms::option::FieldsImpl<typename DataMessageFields<typename TMsgBase::Field>::All>,
-        comms::option::MsgType<DataMessage<TMsgBase, TOpt>>,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<0>,
+        comms::option::def::FieldsImpl<typename DataMessageFields<typename TMsgBase::Field>::All>,
+        comms::option::def::MsgType<DataMessage<TMsgBase, TOpt>>,
+        comms::option::def::HasName
     >
 {
     using Base =
         comms::MessageBase<
             TMsgBase,
-            comms::option::StaticNumIdImpl<0>,
-            comms::option::FieldsImpl<typename DataMessageFields<typename TMsgBase::Field>::All>,
-            comms::option::MsgType<DataMessage<TMsgBase, TOpt>>,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<0>,
+            comms::option::def::FieldsImpl<typename DataMessageFields<typename TMsgBase::Field>::All>,
+            comms::option::def::MsgType<DataMessage<TMsgBase, TOpt>>,
+            comms::option::def::HasName
         >;
 public:
 

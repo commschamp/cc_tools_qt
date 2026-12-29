@@ -146,7 +146,7 @@ struct FloatValuesFields
             demo::FieldBase,
             std::uint8_t,
             typename TOpt::message::FloatValuesFields::field3,
-            comms::option::ScalingRatio<1, 100>,
+            comms::option::def::ScalingRatio<1, 100>,
             comms::option::def::HasName
         >
     {
@@ -155,7 +155,7 @@ struct FloatValuesFields
                 demo::FieldBase,
                 std::uint8_t,
                 typename TOpt::message::FloatValuesFields::field3,
-                comms::option::ScalingRatio<1, 100>,
+                comms::option::def::ScalingRatio<1, 100>,
                 comms::option::def::HasName
             >;
     public:
@@ -196,8 +196,8 @@ struct FloatValuesFields
             demo::FieldBase,
             std::int64_t,
             typename TOpt::message::FloatValuesFields::field4,
-            comms::option::ScalingRatio<1, 100000000000>,
-            comms::option::FixedLength<5>,
+            comms::option::def::ScalingRatio<1, 100000000000>,
+            comms::option::def::FixedLength<5>,
             comms::option::def::HasName
         >
     {
@@ -241,10 +241,10 @@ class FloatValues : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::FloatValues,
-        comms::option::StaticNumIdImpl<MsgId_FloatValues>,
-        comms::option::FieldsImpl<typename FloatValuesFields<TOpt>::All>,
-        comms::option::MsgType<FloatValues<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_FloatValues>,
+        comms::option::def::FieldsImpl<typename FloatValuesFields<TOpt>::All>,
+        comms::option::def::MsgType<FloatValues<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -253,10 +253,10 @@ class FloatValues : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::FloatValues,
-            comms::option::StaticNumIdImpl<MsgId_FloatValues>,
-            comms::option::FieldsImpl<typename FloatValuesFields<TOpt>::All>,
-            comms::option::MsgType<FloatValues<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_FloatValues>,
+            comms::option::def::FieldsImpl<typename FloatValuesFields<TOpt>::All>,
+            comms::option::def::MsgType<FloatValues<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

@@ -42,6 +42,7 @@ public:
 
 protected:
     virtual const QString& nameImpl() const override;
+    virtual cc_tools_qt::ToolsFramePtr createNewFrameImpl() override;
 };
 
 }  // namespace cc_plugin

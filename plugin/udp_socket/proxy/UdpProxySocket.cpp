@@ -286,6 +286,8 @@ void UdpProxySocket::readFromListenSocket()
 
         dataPtr->m_extraProperties.insert(udpFromProp(), from);
         dataPtr->m_extraProperties.insert(udpToProp(), to);
+        dataPtr->m_extraProperties.insert(dataOriginPropName(), from);
+        dataPtr->m_extraProperties.insert(dataDestPropName(), to);
         reportDataReceived(std::move(dataPtr));
     }
 }
@@ -346,6 +348,8 @@ void UdpProxySocket::readFromRemoteSocket()
 
         dataPtr->m_extraProperties.insert(udpFromProp(), from);
         dataPtr->m_extraProperties.insert(udpToProp(), to);
+        dataPtr->m_extraProperties.insert(dataOriginPropName(), from);
+        dataPtr->m_extraProperties.insert(dataDestPropName(), to);
         reportDataReceived(std::move(dataPtr));
     }
 }

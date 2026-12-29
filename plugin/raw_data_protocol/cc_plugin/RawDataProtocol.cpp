@@ -43,6 +43,11 @@ const QString& RawDataProtocol::nameImpl() const
     return Str;
 }
 
+cc_tools_qt::ToolsFramePtr RawDataProtocol::createNewFrameImpl()
+{
+    return std::make_unique<RawDataProtocolFrame>();
+}
+
 }  // namespace cc_plugin
 
 }  // namespace raw_data_protocol

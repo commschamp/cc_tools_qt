@@ -102,6 +102,13 @@ private slots:
     void readFromConnectionSocket();
 
 private:
+    enum Direction
+    {
+        Direction_ClientToConnection,
+        Direction_ConnectionToClient,
+        Direction_NumOfValues
+    };
+
     typedef QTcpSocket* ClientSocketPtr;
     typedef std::unique_ptr<QTcpSocket> ConnectionSocketPtr;
     typedef std::pair<ClientSocketPtr, ConnectionSocketPtr> ConnectedPair;
@@ -110,7 +117,7 @@ private:
     SocketsList::iterator findByClient(QTcpSocket* socket);
     SocketsList::iterator findByConnection(QTcpSocket* socket);
     void removeConnection(SocketsList::iterator iter);
-    void performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& writeToSocket);
+    void performReadWrite(QTcpSocket& readFromSocket, QTcpSocket& writeToSocket, Direction direction);
 
     static const PortType DefaultPort = TCP_PROXY_DEFAULT_PORT;
     PortType m_port = DefaultPort;

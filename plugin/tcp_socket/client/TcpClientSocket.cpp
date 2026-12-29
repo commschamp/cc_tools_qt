@@ -216,6 +216,8 @@ void TcpClientSocket::readFromSocket()
 
     dataPtr->m_extraProperties.insert(tcpFromProp(), from);
     dataPtr->m_extraProperties.insert(tcpToProp(), to);
+    dataPtr->m_extraProperties.insert(dataOriginPropName(), from);
+    dataPtr->m_extraProperties.insert(dataDestPropName(), to);
     reportDataReceived(std::move(dataPtr));
 }
 

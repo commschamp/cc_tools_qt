@@ -45,8 +45,8 @@ struct OptionalsFields
         comms::field::BitmaskValue<
             demo::FieldBase,
             typename TOpt::message::OptionalsFields::field1,
-            comms::option::FixedLength<1>,
-            comms::option::BitmaskReservedBits<0xfc, 0>,
+            comms::option::def::FixedLength<1>,
+            comms::option::def::BitmaskReservedBits<0xfc, 0>,
             comms::option::def::HasName
         >
     {
@@ -108,7 +108,7 @@ struct OptionalsFields
         comms::field::Optional<
             typename field2Members::field2Field,
             typename TOpt::message::OptionalsFields::field2,
-            comms::option::OptionalMissingByDefault,
+            comms::option::def::OptionalMissingByDefault,
             comms::option::def::HasName
         >
     {
@@ -124,7 +124,7 @@ struct OptionalsFields
         class field3Field : public
             comms::field::String<
                 demo::FieldBase,
-                comms::option::SequenceSizeFieldPrefix<
+                comms::option::def::SequenceSizeFieldPrefix<
                     comms::field::IntValue<
                         demo::FieldBase,
                         std::uint8_t
@@ -152,7 +152,7 @@ struct OptionalsFields
         comms::field::Optional<
             typename field3Members::field3Field,
             typename TOpt::message::OptionalsFields::field3,
-            comms::option::OptionalMissingByDefault,
+            comms::option::def::OptionalMissingByDefault,
             comms::option::def::HasName
         >
     {
@@ -193,8 +193,8 @@ struct OptionalsFields
     class field4 : public
         comms::field::Optional<
             typename field4Members::field4Field,
-            comms::option::ExistsByDefault,
-            comms::option::ExistsSinceVersion<1>,
+            comms::option::def::ExistsByDefault,
+            comms::option::def::ExistsSinceVersion<1>,
             comms::option::def::HasName
         >
     {
@@ -227,11 +227,11 @@ class Optionals : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Optionals,
-        comms::option::StaticNumIdImpl<MsgId_Optionals>,
-        comms::option::FieldsImpl<typename OptionalsFields<TOpt>::All>,
-        comms::option::MsgType<Optionals<TMsgBase, TOpt> >,
-        comms::option::HasCustomRefresh,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Optionals>,
+        comms::option::def::FieldsImpl<typename OptionalsFields<TOpt>::All>,
+        comms::option::def::MsgType<Optionals<TMsgBase, TOpt> >,
+        comms::option::def::HasCustomRefresh,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -240,11 +240,11 @@ class Optionals : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Optionals,
-            comms::option::StaticNumIdImpl<MsgId_Optionals>,
-            comms::option::FieldsImpl<typename OptionalsFields<TOpt>::All>,
-            comms::option::MsgType<Optionals<TMsgBase, TOpt> >,
-            comms::option::HasCustomRefresh,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Optionals>,
+            comms::option::def::FieldsImpl<typename OptionalsFields<TOpt>::All>,
+            comms::option::def::MsgType<Optionals<TMsgBase, TOpt> >,
+            comms::option::def::HasCustomRefresh,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

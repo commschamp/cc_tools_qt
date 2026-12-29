@@ -188,7 +188,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -250,7 +250,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -270,7 +270,7 @@ struct VariantsFields
             comms::field::String<
                 demo::FieldBase,
                 comms::option::def::HasName,
-                comms::option::SequenceSizeFieldPrefix<
+                comms::option::def::SequenceSizeFieldPrefix<
                     comms::field::IntValue<
                         demo::FieldBase,
                         std::uint8_t
@@ -317,7 +317,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -454,7 +454,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -521,7 +521,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -577,7 +577,7 @@ struct VariantsFields
             >;
     public:
         /// @brief Allow access to internal fields.
-        /// @details See definition of @b COMMS_FIELD_MEMBERS_ACCESS_NOTEMPLATE macro
+        /// @details See definition of @b COMMS_FIELD_MEMBERS_NAMES macro
         ///     related to @b comms::field::Bundle class from COMMS library
         ///     for details. @n
         ///     The names are:
@@ -683,10 +683,10 @@ class Variants : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Variants,
-        comms::option::StaticNumIdImpl<MsgId_Variants>,
-        comms::option::FieldsImpl<typename VariantsFields<TOpt>::All>,
-        comms::option::MsgType<Variants<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Variants>,
+        comms::option::def::FieldsImpl<typename VariantsFields<TOpt>::All>,
+        comms::option::def::MsgType<Variants<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -695,10 +695,10 @@ class Variants : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Variants,
-            comms::option::StaticNumIdImpl<MsgId_Variants>,
-            comms::option::FieldsImpl<typename VariantsFields<TOpt>::All>,
-            comms::option::MsgType<Variants<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Variants>,
+            comms::option::def::FieldsImpl<typename VariantsFields<TOpt>::All>,
+            comms::option::def::MsgType<Variants<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

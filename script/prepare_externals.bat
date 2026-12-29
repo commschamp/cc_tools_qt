@@ -35,7 +35,7 @@ rem ----------------------------------------------------
 
 mkdir "%EXTERNALS_DIR%"
 if exist %COMMS_SRC_DIR%/.git (
-    echo "Updating COMMS library..."
+    echo "Updating COMMS library to tag %COMMS_TAG%"
     cd "%COMMS_SRC_DIR%"
     git fetch --all
     git checkout .
@@ -43,7 +43,7 @@ if exist %COMMS_SRC_DIR%/.git (
     git pull --all
     if %errorlevel% neq 0 exit /b %errorlevel%
 ) else (
-    echo "Cloning COMMS library..."
+    echo "Cloning %COMMS_TAG% tag of the COMMS library..."
     git clone -b %COMMS_TAG% %COMMS_REPO% %COMMS_SRC_DIR%
     if %errorlevel% neq 0 exit /b %errorlevel%
 )

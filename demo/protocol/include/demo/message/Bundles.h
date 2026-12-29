@@ -204,10 +204,10 @@ class Bundles : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::Bundles,
-        comms::option::StaticNumIdImpl<MsgId_Bundles>,
-        comms::option::FieldsImpl<typename BundlesFields<TOpt>::All>,
-        comms::option::MsgType<Bundles<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_Bundles>,
+        comms::option::def::FieldsImpl<typename BundlesFields<TOpt>::All>,
+        comms::option::def::MsgType<Bundles<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -216,10 +216,10 @@ class Bundles : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::Bundles,
-            comms::option::StaticNumIdImpl<MsgId_Bundles>,
-            comms::option::FieldsImpl<typename BundlesFields<TOpt>::All>,
-            comms::option::MsgType<Bundles<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_Bundles>,
+            comms::option::def::FieldsImpl<typename BundlesFields<TOpt>::All>,
+            comms::option::def::MsgType<Bundles<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

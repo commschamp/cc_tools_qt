@@ -56,7 +56,7 @@ struct EnumValuesFields
             demo::FieldBase,
             ValuesField1,
             typename TOpt::message::EnumValuesFields::field1,
-            comms::option::ValidNumValueRange<static_cast<int>(0), static_cast<int>(ValuesField1::NumOfValues) - 1>,
+            comms::option::def::ValidNumValueRange<static_cast<int>(0), static_cast<int>(ValuesField1::NumOfValues) - 1>,
             comms::option::def::HasName
         >
     {
@@ -65,7 +65,7 @@ struct EnumValuesFields
                 demo::FieldBase,
                 ValuesField1,
                 typename TOpt::message::EnumValuesFields::field1,
-                comms::option::ValidNumValueRange<static_cast<int>(0), static_cast<int>(ValuesField1::NumOfValues) - 1>,
+                comms::option::def::ValidNumValueRange<static_cast<int>(0), static_cast<int>(ValuesField1::NumOfValues) - 1>,
                 comms::option::def::HasName
             >;
     public:
@@ -134,7 +134,7 @@ struct EnumValuesFields
             demo::FieldBase,
             ValuesField2,
             typename TOpt::message::EnumValuesFields::field2,
-            comms::option::DefaultNumValue<static_cast<int>(ValuesField2::Value1)>,
+            comms::option::def::DefaultNumValue<static_cast<int>(ValuesField2::Value1)>,
             comms::option::def::HasName
         >
     {
@@ -143,7 +143,7 @@ struct EnumValuesFields
                 demo::FieldBase,
                 ValuesField2,
                 typename TOpt::message::EnumValuesFields::field2,
-                comms::option::DefaultNumValue<static_cast<int>(ValuesField2::Value1)>,
+                comms::option::def::DefaultNumValue<static_cast<int>(ValuesField2::Value1)>,
                 comms::option::def::HasName
             >;
 
@@ -234,8 +234,8 @@ struct EnumValuesFields
             demo::FieldBase,
             ValuesField3,
             typename TOpt::message::EnumValuesFields::field3,
-            comms::option::VarLength<1, 2>,
-            comms::option::DefaultNumValue<static_cast<int>(ValuesField3::Value1)>,
+            comms::option::def::VarLength<1, 2>,
+            comms::option::def::DefaultNumValue<static_cast<int>(ValuesField3::Value1)>,
             comms::option::def::HasName
         >
     {
@@ -244,8 +244,8 @@ struct EnumValuesFields
                 demo::FieldBase,
                 ValuesField3,
                 typename TOpt::message::EnumValuesFields::field3,
-                comms::option::VarLength<1, 2>,
-                comms::option::DefaultNumValue<static_cast<int>(ValuesField3::Value1)>,
+                comms::option::def::VarLength<1, 2>,
+                comms::option::def::DefaultNumValue<static_cast<int>(ValuesField3::Value1)>,
                 comms::option::def::HasName
             >;
 
@@ -333,9 +333,9 @@ struct EnumValuesFields
             demo::FieldBase,
             ValuesField4,
             typename TOpt::message::EnumValuesFields::field4,
-            comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value1)>,
-            comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value2)>,
-            comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value3)>,
+            comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value1)>,
+            comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value2)>,
+            comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value3)>,
             comms::option::def::HasName
         >
     {
@@ -344,9 +344,9 @@ struct EnumValuesFields
                 demo::FieldBase,
                 ValuesField4,
                 typename TOpt::message::EnumValuesFields::field4,
-                comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value1)>,
-                comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value2)>,
-                comms::option::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value3)>,
+                comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value1)>,
+                comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value2)>,
+                comms::option::def::ValidBigUnsignedNumValue<static_cast<std::uintmax_t>(ValuesField4::Value3)>,
                 comms::option::def::HasName
             >;
     public:
@@ -423,10 +423,10 @@ class EnumValues : public
     comms::MessageBase<
         TMsgBase,
         typename TOpt::message::EnumValues,
-        comms::option::StaticNumIdImpl<MsgId_EnumValues>,
-        comms::option::FieldsImpl<typename EnumValuesFields<TOpt>::All>,
-        comms::option::MsgType<EnumValues<TMsgBase, TOpt> >,
-        comms::option::HasName
+        comms::option::def::StaticNumIdImpl<MsgId_EnumValues>,
+        comms::option::def::FieldsImpl<typename EnumValuesFields<TOpt>::All>,
+        comms::option::def::MsgType<EnumValues<TMsgBase, TOpt> >,
+        comms::option::def::HasName
     >
 {
     // Required for compilation with gcc earlier than v5.0,
@@ -435,10 +435,10 @@ class EnumValues : public
         comms::MessageBase<
             TMsgBase,
             typename TOpt::message::EnumValues,
-            comms::option::StaticNumIdImpl<MsgId_EnumValues>,
-            comms::option::FieldsImpl<typename EnumValuesFields<TOpt>::All>,
-            comms::option::MsgType<EnumValues<TMsgBase, TOpt> >,
-            comms::option::HasName
+            comms::option::def::StaticNumIdImpl<MsgId_EnumValues>,
+            comms::option::def::FieldsImpl<typename EnumValuesFields<TOpt>::All>,
+            comms::option::def::MsgType<EnumValues<TMsgBase, TOpt> >,
+            comms::option::def::HasName
         >;
 
     static const bool AreFieldsVersionDependent = Base::areFieldsVersionDependent();

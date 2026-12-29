@@ -35,14 +35,14 @@ public:
     virtual ~DemoFrame();
 
 protected:
-    virtual cc_tools_qt::ToolsMessagesList readDataImpl(const cc_tools_qt::ToolsDataInfo& dataInfo, bool final) override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagesList readDataImpl(const cc_tools_qt::ToolsDataInfo& dataInfo, bool final) override;
     virtual void updateMessageImpl(cc_tools_qt::ToolsMessage& msg) override;
-    virtual cc_tools_qt::ToolsMessagePtr createInvalidMessageImpl() override;
-    virtual cc_tools_qt::ToolsMessagePtr createRawDataMessageImpl() override;
-    virtual cc_tools_qt::ToolsMessagePtr createExtraInfoMessageImpl() override;
-    virtual cc_tools_qt::ToolsMessagesList createAllMessagesImpl() override;
-    virtual cc_tools_qt::ToolsMessagePtr createMessageImpl(const QString& idAsString, unsigned idx) override;
-    virtual DataSeq writeProtMsgImpl(const void* protInterface) override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagePtr createInvalidMessageImpl() override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagePtr createRawDataMessageImpl() override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagePtr createExtraInfoMessageImpl() override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagesList createAllMessagesImpl() override;
+    [[nodiscard]] virtual cc_tools_qt::ToolsMessagePtr createMessageImpl(const QString& idAsString, unsigned idx) override;
+    [[nodiscard]] virtual DataSeq writeProtMsgImpl(const void* protInterface) override;
 
 private:
     std::unique_ptr<DemoFrameImpl> m_pImpl;
